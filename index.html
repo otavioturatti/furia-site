@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050507">
+  <title>FÚRIA! — A REUNIÃO DAS FERAS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@100;400;700;800;900&family=Big+Shoulders+Display:ital,wght@1,700;1,900&family=Archivo:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- SVG filters reused across the page -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="distort">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="3" result="noise">
+          <animate attributeName="baseFrequency" values="0.012;0.02;0.012" dur="14s" repeatCount="indefinite"/>
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="6"/>
+      </filter>
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/>
+        <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.4 0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Custom cursor -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Noise overlay -->
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- Scan line -->
+  <div class="scanline" aria-hidden="true"></div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-stack">
+      <div class="loader-meta">
+        <span class="loader-meta-l">FÚRIA / SISTEMA</span>
+        <span class="loader-meta-r" id="loaderCounter">00</span>
+      </div>
+      <div class="loader-bar"><span></span></div>
+      <div class="loader-foot">
+        <span>INICIANDO O RITUAL</span>
+        <span class="loader-blink">●</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top status bar -->
+  <header class="topbar">
+    <div class="topbar-l">
+      <span class="dotpulse"></span>
+      <span>TRANSMISSÃO ATIVA</span>
+    </div>
+    <div class="topbar-c">FÚRIA <span>/</span> MMXXVI</div>
+    <div class="topbar-r">
+      <span>UBERLÂNDIA · MG</span>
+    </div>
+  </header>
+
+  <!-- Side rails -->
+  <aside class="rail rail-left" aria-hidden="true">
+    <span>WOLVES</span><span class="sep">×</span>
+    <span>FLAMES</span><span class="sep">×</span>
+    <span>BLUE BEASTS</span>
+  </aside>
+  <aside class="rail rail-right" aria-hidden="true">
+    <span>CHEERLEADING UNDERGROUND</span><span class="sep">·</span>
+    <span>BR / UDI</span>
+  </aside>
+
+  <!-- ============== HERO ============== -->
+  <section class="hero" id="hero">
+    <canvas class="embers" id="embers"></canvas>
+    <div class="hero-grid"></div>
+    <div class="spotlight" id="spotlight"></div>
+    <div class="hero-eclipse"></div>
+
+    <div class="hero-inner">
+      <div class="hero-overline">
+        <span class="bracket">[</span>
+        <span>EVENTO 001 · A REUNIÃO DAS FERAS</span>
+        <span class="bracket">]</span>
+      </div>
+
+      <h1 class="furia" aria-label="FÚRIA!">
+        <span class="furia-letter" data-letter="F">F</span>
+        <span class="furia-letter" data-letter="Ú">Ú</span>
+        <span class="furia-letter" data-letter="R">R</span>
+        <span class="furia-letter" data-letter="I">I</span>
+        <span class="furia-letter" data-letter="A">A</span>
+        <span class="furia-bang">!</span>
+      </h1>
+
+      <p class="hero-tag">UMA NOITE. <span>TRÊS FERAS.</span> ZERO ENSAIO.</p>
+
+      <div class="hero-meta">
+        <div class="meta-cell">
+          <span class="meta-label">DATA</span>
+          <span class="meta-value">15.08.26</span>
+        </div>
+        <div class="meta-sep"></div>
+        <div class="meta-cell">
+          <span class="meta-label">LOCAL</span>
+          <span class="meta-value">UBERLÂNDIA / MG</span>
+        </div>
+        <div class="meta-sep"></div>
+        <div class="meta-cell">
+          <span class="meta-label">CAPACIDADE</span>
+          <span class="meta-value">800 ALMAS</span>
+        </div>
+      </div>
+
+      <a href="#ingressos" class="cta cta-hero" data-magnetic>
+        <span class="cta-bg"></span>
+        <span class="cta-label">RESERVAR LUGAR</span>
+        <svg class="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>RÓLE PARA O ABISMO</span>
+      <span class="hero-scroll-arrow">↓</span>
+    </div>
+  </section>
+
+  <!-- ============== MARQUEE ============== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>FÚRIA!</span><i>★</i>
+      <span>WOLVES</span><i>★</i>
+      <span>FLAMES</span><i>★</i>
+      <span>BLUE BEASTS</span><i>★</i>
+      <span>FÚRIA!</span><i>★</i>
+      <span>WOLVES</span><i>★</i>
+      <span>FLAMES</span><i>★</i>
+      <span>BLUE BEASTS</span><i>★</i>
+      <span>FÚRIA!</span><i>★</i>
+      <span>WOLVES</span><i>★</i>
+      <span>FLAMES</span><i>★</i>
+      <span>BLUE BEASTS</span><i>★</i>
+    </div>
+  </div>
+
+  <!-- ============== MANIFESTO ============== -->
+  <section class="manifesto" id="manifesto">
+    <div class="section-tag">
+      <span class="section-tag-num">/01</span>
+      <span class="section-tag-label">MANIFESTO</span>
+      <span class="section-tag-rule"></span>
+    </div>
+
+    <h2 class="manifesto-title">
+      A CENA<br>
+      <span class="word-italic">volta</span><br>
+      A PULSAR.
+    </h2>
+
+    <div class="manifesto-grid">
+      <p class="manifesto-text">
+        Três entidades. Uma única noite. Por anos as
+        arquibancadas universitárias engoliram a fúria das
+        equipes de cheerleading sem deixar que ela tomasse
+        a noite.
+      </p>
+      <p class="manifesto-text manifesto-text-emphasis">
+        Agora ela escapa. As feras saem da quadra,
+        atravessam o asfalto e ocupam a pista.
+      </p>
+      <p class="manifesto-text manifesto-text-final">
+        Não é mais uma festa. É a reunião que faltava acontecer.
+      </p>
+    </div>
+
+    <div class="manifesto-stamp">
+      <span>APROVADO</span>
+      <span class="manifesto-stamp-x">×</span>
+      <span>WOLVES · FLAMES · BLUE BEASTS</span>
+    </div>
+  </section>
+
+  <!-- ============== ENTIDADES ============== -->
+  <section class="entidades" id="entidades">
+    <div class="section-tag">
+      <span class="section-tag-num">/02</span>
+      <span class="section-tag-label">AS FERAS</span>
+      <span class="section-tag-rule"></span>
+    </div>
+
+    <article class="entidade" data-num="01">
+      <div class="entidade-bg"></div>
+      <div class="entidade-num">01</div>
+      <div class="entidade-img">
+        <img src="assets/wolves.png" alt="Wolves" loading="lazy">
+        <div class="entidade-img-shadow"></div>
+      </div>
+      <div class="entidade-info">
+        <span class="entidade-tag">A.A.A.C.E — UFU</span>
+        <h3 class="entidade-name">WOLVES</h3>
+        <p class="entidade-desc">A matilha que abre a temporada. Tradição e dente afiado em coreografia.</p>
+        <div class="entidade-stats">
+          <span class="stat"><b>09</b> anos de cena</span>
+          <span class="stat"><b>∞</b> uivos</span>
+        </div>
+      </div>
+      <div class="entidade-arrow">↗</div>
+    </article>
+
+    <article class="entidade" data-num="02">
+      <div class="entidade-bg"></div>
+      <div class="entidade-num">02</div>
+      <div class="entidade-img">
+        <img src="assets/flames.png" alt="Flames" loading="lazy">
+        <div class="entidade-img-shadow"></div>
+      </div>
+      <div class="entidade-info">
+        <span class="entidade-tag">CHEERLEADERS</span>
+        <h3 class="entidade-name">FLAMES</h3>
+        <p class="entidade-desc">O fogo que não pede licença. Dragão de asas pretas sobre o ginásio.</p>
+        <div class="entidade-stats">
+          <span class="stat"><b>1100°C</b> de pista</span>
+          <span class="stat"><b>—</b> sem retorno</span>
+        </div>
+      </div>
+      <div class="entidade-arrow">↗</div>
+    </article>
+
+    <article class="entidade" data-num="03">
+      <div class="entidade-bg"></div>
+      <div class="entidade-num">03</div>
+      <div class="entidade-img">
+        <img src="assets/blue-beasts.png" alt="Blue Beasts" loading="lazy">
+        <div class="entidade-img-shadow"></div>
+      </div>
+      <div class="entidade-info">
+        <span class="entidade-tag">CHEERLEADERS</span>
+        <h3 class="entidade-name">BLUE BEASTS</h3>
+        <p class="entidade-desc">As feras de presa exposta. Onde o azul vira marca registrada de garra.</p>
+        <div class="entidade-stats">
+          <span class="stat"><b>03</b> presas afiadas</span>
+          <span class="stat"><b>★</b> tropa azul</span>
+        </div>
+      </div>
+      <div class="entidade-arrow">↗</div>
+    </article>
+  </section>
+
+  <!-- ============== COUNTDOWN ============== -->
+  <section class="countdown" id="countdown">
+    <div class="section-tag section-tag-center">
+      <span class="section-tag-num">/03</span>
+      <span class="section-tag-label">CONTAGEM REGRESSIVA</span>
+    </div>
+
+    <h2 class="countdown-eyebrow">O TEMPO ESTÁ ROMPENDO</h2>
+
+    <div class="countdown-grid">
+      <div class="countdown-unit">
+        <span class="countdown-corner countdown-corner-tl"></span>
+        <span class="countdown-corner countdown-corner-tr"></span>
+        <span class="countdown-corner countdown-corner-bl"></span>
+        <span class="countdown-corner countdown-corner-br"></span>
+        <span class="countdown-value" data-unit="days">--</span>
+        <span class="countdown-label">DIAS</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-corner countdown-corner-tl"></span>
+        <span class="countdown-corner countdown-corner-tr"></span>
+        <span class="countdown-corner countdown-corner-bl"></span>
+        <span class="countdown-corner countdown-corner-br"></span>
+        <span class="countdown-value" data-unit="hours">--</span>
+        <span class="countdown-label">HORAS</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-corner countdown-corner-tl"></span>
+        <span class="countdown-corner countdown-corner-tr"></span>
+        <span class="countdown-corner countdown-corner-bl"></span>
+        <span class="countdown-corner countdown-corner-br"></span>
+        <span class="countdown-value" data-unit="minutes">--</span>
+        <span class="countdown-label">MINUTOS</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-corner countdown-corner-tl"></span>
+        <span class="countdown-corner countdown-corner-tr"></span>
+        <span class="countdown-corner countdown-corner-bl"></span>
+        <span class="countdown-corner countdown-corner-br"></span>
+        <span class="countdown-value" data-unit="seconds">--</span>
+        <span class="countdown-label">SEGUNDOS</span>
+      </div>
+    </div>
+
+    <div class="countdown-date-line">
+      <span class="countdown-rule"></span>
+      <span class="countdown-date">15 · AGOSTO · 2026 · 22h</span>
+      <span class="countdown-rule"></span>
+    </div>
+  </section>
+
+  <!-- ============== INGRESSOS ============== -->
+  <section class="ingressos" id="ingressos">
+    <div class="section-tag">
+      <span class="section-tag-num">/04</span>
+      <span class="section-tag-label">INGRESSOS</span>
+      <span class="section-tag-rule"></span>
+    </div>
+
+    <div class="lotes">
+      <article class="lote">
+        <span class="lote-corner-tl"></span>
+        <span class="lote-corner-br"></span>
+        <div class="lote-head">
+          <span class="lote-num">/01</span>
+          <span class="lote-status">EM BREVE</span>
+        </div>
+        <h3 class="lote-name">PRIMEIRO<br>LOTE</h3>
+        <div class="lote-price">
+          <span class="lote-price-cifrao">R$</span>
+          <span class="lote-price-num">--</span>
+        </div>
+        <p class="lote-desc">Para os mais rápidos. Lote limitado, sem repetição.</p>
+        <ul class="lote-feat">
+          <li>Acesso à noite inteira</li>
+          <li>Pulseira numerada</li>
+          <li>Brinde de abertura</li>
+        </ul>
+        <a href="#" class="lote-cta">EM BREVE</a>
+      </article>
+
+      <article class="lote lote-featured">
+        <div class="lote-flag">PRINCIPAL</div>
+        <span class="lote-corner-tl"></span>
+        <span class="lote-corner-br"></span>
+        <div class="lote-head">
+          <span class="lote-num">/02</span>
+          <span class="lote-status">EM BREVE</span>
+        </div>
+        <h3 class="lote-name">SEGUNDO<br>LOTE</h3>
+        <div class="lote-price">
+          <span class="lote-price-cifrao">R$</span>
+          <span class="lote-price-num">--</span>
+        </div>
+        <p class="lote-desc">A noite inteira pelo melhor preço justo. O lote do povo.</p>
+        <ul class="lote-feat">
+          <li>Acesso à noite inteira</li>
+          <li>Pulseira numerada</li>
+          <li>Maior disponibilidade</li>
+        </ul>
+        <a href="#" class="lote-cta">EM BREVE</a>
+      </article>
+
+      <article class="lote">
+        <span class="lote-corner-tl"></span>
+        <span class="lote-corner-br"></span>
+        <div class="lote-head">
+          <span class="lote-num">/03</span>
+          <span class="lote-status">VENDA NA HORA</span>
+        </div>
+        <h3 class="lote-name">PISTA<br>NA PORTA</h3>
+        <div class="lote-price">
+          <span class="lote-price-cifrao">R$</span>
+          <span class="lote-price-num">--</span>
+        </div>
+        <p class="lote-desc">Para quem decidir na última hora. Sujeito à lotação.</p>
+        <ul class="lote-feat">
+          <li>Sem reserva</li>
+          <li>Sem pulseira VIP</li>
+          <li>Sujeito à fila</li>
+        </ul>
+        <a href="#" class="lote-cta">NO LOCAL</a>
+      </article>
+    </div>
+
+    <p class="ingressos-fineprint">
+      <span>*</span>
+      VALORES E LINK DE COMPRA DIVULGADOS NAS REDES DAS TRÊS ENTIDADES.
+    </p>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="footer">
+    <div class="footer-bg"></div>
+
+    <div class="footer-inner">
+      <p class="footer-overline">
+        <span class="bracket">[</span>
+        <span>ÚLTIMO AVISO</span>
+        <span class="bracket">]</span>
+      </p>
+
+      <h2 class="footer-headline">
+        VEM<br>
+        <span class="word-italic">se juntar</span><br>
+        À FÚRIA.
+      </h2>
+
+      <div class="footer-logos">
+        <a href="#entidades" class="footer-logo">
+          <img src="assets/wolves.png" alt="Wolves">
+          <span>WOLVES</span>
+        </a>
+        <a href="#entidades" class="footer-logo">
+          <img src="assets/flames.png" alt="Flames">
+          <span>FLAMES</span>
+        </a>
+        <a href="#entidades" class="footer-logo">
+          <img src="assets/blue-beasts.png" alt="Blue Beasts">
+          <span>BLUE BEASTS</span>
+        </a>
+      </div>
+
+      <div class="footer-meta">
+        <div>
+          <span class="footer-meta-label">EVENTO</span>
+          <span>FÚRIA! 001</span>
+        </div>
+        <div>
+          <span class="footer-meta-label">DATA</span>
+          <span>15.08.2026</span>
+        </div>
+        <div>
+          <span class="footer-meta-label">CIDADE</span>
+          <span>UBERLÂNDIA / MG</span>
+        </div>
+        <div>
+          <span class="footer-meta-label">PRODUÇÃO</span>
+          <span>COLETIVA / WOLVES × FLAMES × BLUE BEASTS</span>
+        </div>
+      </div>
+
+      <div class="footer-mark">
+        <span>FÚRIA <span class="dot-blood">●</span> MMXXVI</span>
+        <span class="footer-mark-copy">© 2026 — TODOS OS UIVOS RESERVADOS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
